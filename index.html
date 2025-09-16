@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Character Image Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      [data-tooltip] {
+          position: relative;
+          cursor: help;
+      }
+      [data-tooltip]::after {
+          content: attr(data-tooltip);
+          position: absolute;
+          width: 280px;
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: calc(100% + 8px);
+          text-align: center;
+          background: #1f2937; /* bg-gray-800 */
+          color: #d1d5db; /* text-gray-300 */
+          padding: 8px 12px;
+          border-radius: 6px;
+          font-size: 0.875rem; /* text-sm */
+          font-weight: 500;
+          line-height: 1.4;
+          border: 1px solid #4b5563; /* border-gray-600 */
+          pointer-events: none;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+          z-index: 100;
+          white-space: pre-wrap;
+      }
+      [data-tooltip]:hover::after {
+          opacity: 1;
+          visibility: visible;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "jszip": "https://esm.sh/jszip@3.10.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-900 text-white">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

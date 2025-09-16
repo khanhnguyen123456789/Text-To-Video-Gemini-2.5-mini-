@@ -1,0 +1,5 @@
+{
+  "name": "Text To Image(Gemini 2.5 mini)",
+  "description": "An application to generate a series of new images of a character based on an original photo and specific requirements for context and action, ensuring the character's facial features are fully preserved.",
+  "requestFramePermissions": []
+}
