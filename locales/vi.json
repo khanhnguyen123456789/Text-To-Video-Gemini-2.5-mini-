@@ -1,0 +1,141 @@
+{
+  "header": {
+    "title": "Trình Tạo Ảnh Nhân Vật",
+    "subtitle": "Đưa nhân vật của bạn vào cuộc sống trong mọi bối cảnh."
+  },
+  "languageSelector": {
+    "label": "Chọn Ngôn Ngữ"
+  },
+  "upload": {
+    "label": "Tải Lên Ảnh Tham Chiếu",
+    "tooltip": "Tải lên một hoặc nhiều ảnh của nhân vật. AI sử dụng chúng để giữ nguyên các đặc điểm trên khuôn mặt.",
+    "clickToUpload": "Nhấp để tải lên",
+    "multiSelect": "Bạn có thể chọn nhiều ảnh",
+    "altText": "Nhân vật gốc",
+    "removeAria": "Xóa ảnh"
+  },
+  "backgroundRemoval": {
+    "label": "Xóa Nền",
+    "tooltip": "Nếu được bật, AI sẽ xóa nền khỏi ảnh tham chiếu của bạn trước khi tạo ảnh. Điều này có thể cải thiện kết quả khi đặt nhân vật vào một bối cảnh mới.",
+    "description": "Xóa nền khỏi ảnh tham chiếu trước khi tạo."
+  },
+  "referenceInfluence": {
+    "label": "Mức Độ Ảnh Hưởng",
+    "tooltip": "Kiểm soát mức độ AI tuân thủ các đặc điểm khuôn mặt từ ảnh tham chiếu. Tắt tính năng này để cho AI tự do sáng tạo hoàn toàn.",
+    "strength": "Độ mạnh",
+    "strengthTooltip": "100%: Giữ nguyên khuôn mặt. 50%: Rất giống nhưng có thay đổi nghệ thuật. 0%: Chỉ là nguồn cảm hứng."
+  },
+  "characterDescription": {
+    "label": "Mô Tả Nhân Vật",
+    "tooltip": "Mô tả ngoại hình, quần áo và các đặc điểm chính khác của nhân vật. Ví dụ: 'Một người tóc đỏ xoăn, mặc áo khoác bò xanh'.",
+    "placeholder": "Ví dụ: Hai người bạn, một người mặc áo khoác đỏ, người kia mặc quần jean xanh..."
+  },
+  "scene": {
+    "label": "Bối Cảnh",
+    "tooltip": "Mô tả môi trường và nền. Ví dụ: 'Ngồi trên ghế công viên dưới gốc cây anh đào' hoặc 'Trong một thành phố mưa với đèn neon'.",
+    "placeholder": "Ví dụ: đi bộ qua thành phố đèn neon vào ban đêm, trong công viên..."
+  },
+  "action": {
+    "label": "Hành Động",
+    "tooltip": "Mô tả nhân vật đang làm gì. Ví dụ: 'chơi guitar' hoặc 'chạy trên phố'.",
+    "placeholder": "Ví dụ: chơi guitar, đi bộ..."
+  },
+  "aspectRatio": {
+    "label": "Tỷ Lệ Khung Hình",
+    "square": "Vuông (1:1)",
+    "portrait": "Dọc (9:16)",
+    "landscape": "Ngang (16:9)"
+  },
+  "quality": {
+    "label": "Chất Lượng Đầu Ra",
+    "standard": "Tiêu chuẩn",
+    "standardDesc": "Chất lượng tốt",
+    "standardTooltip": "Phù hợp để xem trước nhanh và sử dụng thông thường. Thời gian tạo nhanh nhất.",
+    "high": "2K - 4K (Cao)",
+    "highDesc": "Chi tiết sắc nét",
+    "highTooltip": "Tạo ra hình ảnh với chi tiết sắc nét hơn, phù hợp cho màn hình 2K-4K. Cân bằng tốt giữa chất lượng và tốc độ.",
+    "ultra": "8K (Siêu nét)",
+    "ultraDesc": "Như ảnh thật",
+    "ultraTooltip": "Hướng tới chất lượng 8K+, chân thực như ảnh chụp với các chi tiết cực kỳ tinh xảo. Có thể mất nhiều thời gian hơn để tạo."
+  },
+  "variations": {
+    "label": "Số Biến Thể Mỗi Ảnh",
+    "tooltip": "Tạo nhiều phiên bản cho mỗi ý tưởng hình ảnh. Điều này cho phép bạn chọn kết quả tốt nhất từ nhiều lựa chọn.",
+    "variation": "{count, plural, one {# Biến thể} other {# Biến thể}}"
+  },
+  "buttons": {
+    "generate": "Tạo Ảnh",
+    "generating": "Đang tạo...",
+    "startOver": "Làm Lại Từ Đầu",
+    "zipping": "Đang nén...",
+    "downloadFavorites": "Tải Ảnh Yêu Thích",
+    "downloadVideo": "Tải Video",
+    "suggest": "Gợi ý",
+    "suggesting": "Đang gợi ý...",
+    "generateVideo": "Tạo Video",
+    "login": "Đăng nhập",
+    "logout": "Đăng xuất",
+    "save": "Lưu Khóa"
+  },
+  "loading": {
+    "generating": "Đang tạo ảnh của bạn...",
+    "takeAMoment": "Quá trình này có thể mất một chút thời gian."
+  },
+  "output": {
+    "placeholder": "Ảnh đã tạo sẽ xuất hiện ở đây.",
+    "imageSet": "Bộ ảnh {num} - Chọn ảnh bạn yêu thích",
+    "altText": "Cảnh nhân vật đã tạo",
+    "favoriteAria": "Chọn làm Yêu thích",
+    "favoriteTooltip": "Yêu thích",
+    "varyAria": "Tạo biến thể",
+    "varyTooltip": "Biến thể",
+    "createVideoAria": "Tạo video",
+    "createVideoTooltip": "Tạo Video",
+    "downloadAria": "Tải ảnh",
+    "favoriteTag": "Yêu thích"
+  },
+  "loginModal": {
+    "title": "Nhập Khóa API Gemini",
+    "description": "Để sử dụng ứng dụng này, vui lòng nhập khóa API Google AI Studio của bạn. Khóa của bạn chỉ được lưu trữ trong trình duyệt và không bao giờ được chia sẻ.",
+    "placeholder": "Khóa API Gemini của bạn"
+  },
+  "videoModal": {
+    "title": "Tạo Video Từ Ảnh",
+    "closeAria": "Đóng",
+    "generating": "Đang tạo video của bạn...",
+    "altText": "Ảnh tham chiếu đã chọn",
+    "promptLabel": "Lời Nhắc Video",
+    "suggestAria": "Gợi ý lời nhắc video",
+    "promptPlaceholder": "Ví dụ: Nhân vật bây giờ đang trượt ván qua một thành phố tương lai lúc hoàng hôn."
+  },
+  "zoomModal": {
+    "altText": "Chế độ xem phóng to",
+    "closeAria": "Đóng"
+  },
+  "errors": {
+    "title": "Lỗi",
+    "noImage": "Vui lòng cung cấp ít nhất một ảnh gốc.",
+    "noDescription": "Vui lòng cung cấp mô tả nhân vật.",
+    "noScene": "Vui lòng cung cấp mô tả bối cảnh.",
+    "noAction": "Vui lòng cung cấp hành động của nhân vật.",
+    "generationFailed": "Không thể tạo bất kỳ hình ảnh nào. Mô hình có thể không xử lý được yêu cầu này. Vui lòng thử một lời nhắc hoặc hình ảnh khác.",
+    "unknownGeneration": "Đã xảy ra lỗi không xác định trong quá trình tạo ảnh.",
+    "variationFailed": "Không thể tạo biến thể cho hình ảnh đã chọn.",
+    "unknownVariation": "Đã xảy ra lỗi không xác định trong quá trình tạo biến thể.",
+    "zipFailed": "Không thể tạo tệp zip để tải xuống.",
+    "noVideoPrompt": "Vui lòng cung cấp lời nhắc cho video.",
+    "videoGenFailedUrl": "Quá trình tạo video không trả về URL hợp lệ.",
+    "unknownVideoGen": "Đã xảy ra lỗi không xác định trong quá trình tạo video.",
+    "promptSuggestionFailed": "Không thể tạo gợi ý lời nhắc. Vui lòng viết thủ công.",
+    "unknownPromptSuggestion": "Đã xảy ra lỗi không xác định khi gợi ý lời nhắc.",
+    "noApiKey": "Vui lòng đăng nhập bằng cách cung cấp khóa API Gemini của bạn trước."
+  },
+  "videoLoading": {
+    "message1": "Đang khởi động công cụ video...",
+    "message2": "Đang chỉ đạo cảnh quay của bạn...",
+    "message3": "Đang kết xuất những khung hình đầu tiên...",
+    "message4": "Đang thêm hiệu ứng đặc biệt...",
+    "message5": "Đang hoàn thiện những chi tiết cuối cùng...",
+    "message6": "Việc này có thể mất vài phút, vui lòng chờ!"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "header": {
+    "title": "Character Image Creator",
+    "subtitle": "Bring your characters to life in any scene."
+  },
+  "languageSelector": {
+    "label": "Select Language"
+  },
+  "upload": {
+    "label": "Upload Reference Image(s)",
+    "tooltip": "Upload one or more images of your character. The AI uses these to maintain facial consistency.",
+    "clickToUpload": "Click to upload",
+    "multiSelect": "You can select multiple images",
+    "altText": "Original character",
+    "removeAria": "Remove image"
+  },
+  "backgroundRemoval": {
+    "label": "Background Removal",
+    "tooltip": "If enabled, the AI will remove the background from your reference images before generation. This can improve results when placing the character in a new scene.",
+    "description": "Remove background from reference images before generation."
+  },
+  "referenceInfluence": {
+    "label": "Reference Influence",
+    "tooltip": "Controls how strictly the AI must follow the facial features from the reference images. Disable this to give the AI full creative freedom.",
+    "strength": "Strength",
+    "strengthTooltip": "100%: Aims for an identical face. 50%: Strong resemblance with some artistic changes. 0%: Loose inspiration only."
+  },
+  "characterDescription": {
+    "label": "Character(s) Description",
+    "tooltip": "Describe the character's physical appearance, clothing, and other key visible features. E.g., 'A person with curly red hair, wearing a blue denim jacket'.",
+    "placeholder": "e.g., Two friends, one wearing a red jacket, the other in blue jeans..."
+  },
+  "scene": {
+    "label": "Scene",
+    "tooltip": "Describe the environment and the background. E.g., 'Sitting on a park bench under a cherry blossom tree' or 'In a rainy, neon-lit city'.",
+    "placeholder": "e.g., walking through a neon-lit city at night, in a park..."
+  },
+  "action": {
+    "label": "Action",
+    "tooltip": "Describe what the character is doing. E.g., 'playing guitar' or 'running through the street'.",
+    "placeholder": "e.g., playing guitar, walking..."
+  },
+  "aspectRatio": {
+    "label": "Aspect Ratio",
+    "square": "Square (1:1)",
+    "portrait": "Portrait (9:16)",
+    "landscape": "Landscape (16:9)"
+  },
+  "quality": {
+    "label": "Output Quality",
+    "standard": "Standard",
+    "standardDesc": "Good quality",
+    "standardTooltip": "Good for quick previews and general use. Fastest generation time.",
+    "high": "2K - 4K (High)",
+    "highDesc": "Sharper details",
+    "highTooltip": "Creates images with sharper details, suitable for 2K-4K displays. Good balance of quality and speed.",
+    "ultra": "8K (Ultra)",
+    "ultraDesc": "Photorealistic",
+    "ultraTooltip": "Aims for photorealistic, 8K+ quality with extremely fine details. This may take longer to generate."
+  },
+  "variations": {
+    "label": "Variations Per Image",
+    "tooltip": "Generate multiple versions for each image concept. This allows you to pick the best result from several options.",
+    "variation": "{count, plural, one {# Variation} other {# Variations}}"
+  },
+  "buttons": {
+    "generate": "Generate Images",
+    "generating": "Generating...",
+    "startOver": "Start Over",
+    "zipping": "Zipping...",
+    "downloadFavorites": "Download Favorites",
+    "downloadVideo": "Download Video",
+    "suggest": "Suggest",
+    "suggesting": "Suggesting...",
+    "generateVideo": "Generate Video",
+    "login": "Login",
+    "logout": "Logout",
+    "save": "Save Key"
+  },
+  "loading": {
+    "generating": "Generating your images...",
+    "takeAMoment": "This may take a moment."
+  },
+  "output": {
+    "placeholder": "Generated images will appear here.",
+    "imageSet": "Image Set {num} - Select your favorite",
+    "altText": "Generated character scene",
+    "favoriteAria": "Select as Favorite",
+    "favoriteTooltip": "Favorite",
+    "varyAria": "Create variations",
+    "varyTooltip": "Vary",
+    "createVideoAria": "Create video",
+    "createVideoTooltip": "Create Video",
+    "downloadAria": "Download image",
+    "favoriteTag": "Favorite"
+  },
+  "loginModal": {
+    "title": "Enter Gemini API Key",
+    "description": "To use this application, please enter your Google AI Studio API key. Your key is stored only in your browser and is never shared.",
+    "placeholder": "Your Gemini API Key"
+  },
+  "videoModal": {
+    "title": "Create Video from Image",
+    "closeAria": "Close",
+    "generating": "Generating your video...",
+    "altText": "Selected reference",
+    "promptLabel": "Video Prompt",
+    "suggestAria": "Suggest a video prompt",
+    "promptPlaceholder": "e.g., The person is now skateboarding through a futuristic city at sunset."
+  },
+  "zoomModal": {
+    "altText": "Zoomed in view",
+    "closeAria": "Close"
+  },
+  "errors": {
+    "title": "Error",
+    "noImage": "Please provide at least one original image.",
+    "noDescription": "Please provide a character description.",
+    "noScene": "Please provide a scene description.",
+    "noAction": "Please provide a character action.",
+    "generationFailed": "Failed to generate any images. The model might be unable to process this request. Please try a different prompt or image.",
+    "unknownGeneration": "An unknown error occurred during image generation.",
+    "variationFailed": "Failed to generate variations for the selected image.",
+    "unknownVariation": "An unknown error occurred during variation generation.",
+    "zipFailed": "Failed to create zip file for download.",
+    "noVideoPrompt": "Please provide a prompt for the video.",
+    "videoGenFailedUrl": "Video generation failed to return a valid URL.",
+    "unknownVideoGen": "An unknown error occurred during video generation.",
+    "promptSuggestionFailed": "Could not generate a prompt suggestion. Please write one manually.",
+    "unknownPromptSuggestion": "An unknown error occurred while suggesting a prompt.",
+    "noApiKey": "Please log in by providing your Gemini API key first."
+  },
+  "videoLoading": {
+    "message1": "Warming up the video engine...",
+    "message2": "Directing your scene...",
+    "message3": "Rendering the first frames...",
+    "message4": "Adding special effects...",
+    "message5": "Polishing the final cut...",
+    "message6": "This can take a few minutes, hang tight!"
+  }
+}

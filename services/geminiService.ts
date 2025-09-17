@@ -1,21 +1,16 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  throw new Error("API_KEY environment variable is not set.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
-
 interface ImageInput {
   base64: string;
   mimeType: string;
 }
 
 export const removeImageBackground = async (
+  apiKey: string,
   image: ImageInput
 ): Promise<string | null> => {
+  if (!apiKey) throw new Error("API Key is required.");
+  const ai = new GoogleGenAI({ apiKey });
   try {
     const prompt = 'Remove the background of this image. The output image should have a transparent background.';
 
@@ -29,7 +24,7 @@ export const removeImageBackground = async (
     const textPart = { text: prompt };
 
     const response = await ai.models.generateContent({
-      model: 'nano-banana',
+      model: 'gemini-2.5-flash-image-preview',
       contents: {
         parts: [imagePart, textPart],
       },
@@ -56,23 +51,28 @@ export const removeImageBackground = async (
 
 
 export const generateCharacterImage = async (
+  apiKey: string,
   images: ImageInput[],
   description: string,
-  context: string,
+  scene: string,
+  action: string,
   quality: string,
-  referenceStrength: number
+  referenceStrength: number,
+  aspectRatio: string
 ): Promise<string | null> => {
+  if (!apiKey) throw new Error("API Key is required.");
+  const ai = new GoogleGenAI({ apiKey });
   try {
     let qualityInstruction = '';
     switch (quality) {
       case 'high':
-        qualityInstruction = ' The final image must be very high quality, with sharp details, suitable for a 2K or 4K display. Ensure there is no blurriness or pixelation.';
+        qualityInstruction = 'The final image must be very high quality, with sharp details, suitable for a 2K or 4K display. Ensure there is no blurriness or pixelation.';
         break;
       case 'ultra':
-        qualityInstruction = ' The final image must be ultra-high definition (8K+) and photorealistic, with extremely fine details and perfect clarity. It should be completely free of any digital artifacts, blurriness, or pixelation.';
+        qualityInstruction = 'The final image must be ultra-high definition (8K+) and photorealistic, with extremely fine details and perfect clarity. It should be completely free of any digital artifacts, blurriness, or pixelation.';
         break;
       default: // 'standard' or any other value
-        qualityInstruction = ' The final image should be good quality.';
+        qualityInstruction = 'The final image should be good quality.';
         break;
     }
     
@@ -87,9 +87,22 @@ export const generateCharacterImage = async (
       referenceInstruction = 'Use the provided images only as a loose inspiration. You have creative freedom to significantly alter the facial features.';
     }
 
+    let aspectRatioInstruction = 'The final image must have a square 1:1 aspect ratio.';
+    if (aspectRatio === '16:9') {
+      aspectRatioInstruction = 'The final image must have a widescreen 16:9 aspect ratio.';
+    } else if (aspectRatio === '9:16') {
+      aspectRatioInstruction = 'The final image must have a vertical 9:16 aspect ratio.';
+    }
 
-    // Construct the prompt with clear instructions
-    const prompt = `${context}. The scene features character(s) with the following description: ${description}. Use all the provided images as references for the characters. ${referenceInstruction}${qualityInstruction}`;
+    // Construct a more direct prompt for the editing model
+    const prompt = `Task: Create a new image using the character(s) from the reference image(s).
+- Scene: ${scene}
+- Action: ${action}
+- Character Description: ${description}
+- Rules:
+  - ${referenceInstruction}
+  - ${qualityInstruction}
+  - ${aspectRatioInstruction}`;
 
     const imageParts = images.map(image => ({
       inlineData: {
@@ -103,7 +116,7 @@ export const generateCharacterImage = async (
     };
 
     const response = await ai.models.generateContent({
-      model: 'nano-banana',
+      model: 'gemini-2.5-flash-image-preview',
       contents: {
         parts: [...imageParts, textPart],
       },
@@ -131,9 +144,12 @@ export const generateCharacterImage = async (
 };
 
 export const generateCharacterVideo = async (
+  apiKey: string,
   image: ImageInput,
   prompt: string
 ): Promise<string | null> => {
+  if (!apiKey) throw new Error("API Key is required.");
+  const ai = new GoogleGenAI({ apiKey });
   try {
     let operation = await ai.models.generateVideos({
       model: 'veo-2.0-generate-001',
@@ -169,8 +185,11 @@ export const generateCharacterVideo = async (
 };
 
 export const suggestVideoPrompt = async (
+  apiKey: string,
   image: ImageInput
 ): Promise<string | null> => {
+  if (!apiKey) throw new Error("API Key is required.");
+  const ai = new GoogleGenAI({ apiKey });
   try {
     const prompt = `Analyze this image and suggest a creative and concise video prompt (under 20 words) that describes an interesting action or scene that could follow from this image. The character in the image should be the main subject. For example: 'The character is now skateboarding through a futuristic city at sunset.' or 'A close-up of the character smiling as cherry blossoms fall around them.' Only return the prompt text itself, without any introductory phrases like "Here's a prompt:" or quotation marks.`;
 
